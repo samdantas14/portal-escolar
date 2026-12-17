@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <span class="eyebrow">Organização</span>
+        <h2>Categoria</h2>
+        <p class="page-description">Preencha as informações para salvar.</p>
+    </div>
+</div>
+
+<form method="post" class="surface-card form-card">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+        {{ form.nome.label_tag }}
+        {{ form.nome }}
+        {% if form.nome.errors %}
+        <div class="text-danger">{{ form.nome.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'noticias:listaCategorias' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock content %}

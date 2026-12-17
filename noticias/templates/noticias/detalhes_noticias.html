@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <span class="eyebrow">Mural escolar</span>
+        <h2>Detalhes da notícia</h2>
+    </div>
+</div>
+<a class="back-link" href="{% url 'noticias:listaNoticias' %}">&larr; Voltar à lista</a>
+<section class="surface-card details-card">
+    <p><strong>Título:</strong> {{ noticia.titulo }}</p>
+    <p><strong>Texto:</strong> {{ noticia.texto }}</p>
+    <p><strong>Categoria:</strong> {{ noticia.categoria.nome }}</p>
+    <p><strong>Tags:</strong>
+        {% for tag in noticia.tags.all %}{{ tag.titulo }}{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+</section>
+{% endblock content %}

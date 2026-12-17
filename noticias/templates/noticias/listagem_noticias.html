@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <span class="eyebrow">Mural escolar</span>
+        <h2>Notícias</h2>
+        <p class="page-description">Acompanhe as novidades e os assuntos da comunidade escolar.</p>
+    </div>
+</div>
+<div class="table-card">
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Categoria</th>
+                <th>Detalhes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for noticia in noticias %}
+            <tr>
+                <td><a href="{% url 'noticias:detalhesNoticias' noticia.id %}">{{ noticia.titulo }}</a></td>
+                <td>{{ noticia.categoria.nome }}</td>
+                <td><a href="{% url 'noticias:detalhesNoticias' noticia.id %}">Detalhes</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}

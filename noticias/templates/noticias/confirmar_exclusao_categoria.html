@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <span class="eyebrow">Atenção</span>
+        <h2>Excluir categoria</h2>
+    </div>
+</div>
+<section class="surface-card confirm-card">
+    <p class="aviso">Atenção: esta categoria pode estar vinculada a notícias. Se estiver, a exclusão será bloqueada.</p>
+    <p>Deseja realmente excluir a categoria <strong>{{ categoria.nome }}</strong>?</p>
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+        <a href="{% url 'noticias:listaCategorias' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</section>
+{% endblock content %}

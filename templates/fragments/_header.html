@@ -1,0 +1,18 @@
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{% url 'noticias:listaNoticias' %}" aria-label="Portal Escolar - início">
+            <span class="brand-mark" aria-hidden="true">PE</span>
+            <span class="brand-copy">
+                <strong>Portal Escolar</strong>
+                <small>Conhecimento em pauta</small>
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+        <ul>
+            <li><a href="{% url 'noticias:listaCategorias' %}">Categorias</a></li>
+            <li><a href="{% url 'noticias:listaTags' %}">Tags</a></li>
+            <li><a href="{% url 'noticias:listaNoticias' %}">Notícias</a></li>
+        </ul>
+        </nav>
+    </div>
+</header>

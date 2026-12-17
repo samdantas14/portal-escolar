@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <span class="eyebrow">Organização</span>
+        <h2>Tags</h2>
+        <p class="page-description">Encontre e identifique os temas das notícias.</p>
+    </div>
+    <a href="{% url 'noticias:cadastrarTag' %}" class="btn btn-primary">+ Nova tag</a>
+</div>
+
+<div class="table-card">
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Detalhes</th>
+                <th>Editar</th>
+                <th>Excluir</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tag in tags %}
+            <tr>
+                <td><a href="{% url 'noticias:detalhesTags' tag.id %}">{{ tag.titulo }}</a></td>
+                <td><a href="{% url 'noticias:detalhesTags' tag.id %}">Detalhes</a></td>
+                <td><a href="{% url 'noticias:atualizarTag' tag.id %}">Editar</a></td>
+                <td>
+                    <button type="button" class="btn btn-danger btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modal-tag-{{ tag.id }}">
+                        Excluir
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% for tag in tags %}
+<div class="modal fade" id="modal-tag-{{ tag.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Excluir tag</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <form method="post" action="{% url 'noticias:excluirTag' tag.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p>Deseja realmente excluir <strong>{{ tag.titulo }}</strong>?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock content %}
